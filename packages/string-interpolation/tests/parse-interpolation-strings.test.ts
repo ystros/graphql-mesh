@@ -14,6 +14,12 @@ describe('parseInterpolationStrings', () => {
     expect(result).toEqual({ name: 'John', age: 30 });
   });
 
+  it('returns boolean directly when entire string is a placeholder', () => {
+    const context = { boolean: false };
+    const result = stringInterpolator.parse('{boolean}', context);
+    expect(result).toEqual(false);
+  });
+
   it('returns array directly when entire string is a placeholder', () => {
     const context = { items: [1, 2, 3] };
     const result = stringInterpolator.parse('{items}', context);

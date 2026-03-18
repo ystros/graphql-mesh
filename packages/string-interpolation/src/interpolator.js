@@ -145,6 +145,14 @@ export class Interpolator {
       if (typeof modifiedData === 'object' && modifiedData !== null) {
         return str.replace(rule.replace, JSON.stringify(modifiedData));
       }
+
+      // If the entire string is just a placeholder and the replacement is a boolean,
+      // return the boolean directly. Otherwise, `false` gets translated into "false",
+      // which when coerced back into a boolean transforms into `true`.
+      if (str === rule.replace && typeof modifiedData === 'boolean') {
+        return modifiedData
+      }
+
       return str.replace(rule.replace, modifiedData);
     } else if (rule.alternativeText) {
       return str.replace(
